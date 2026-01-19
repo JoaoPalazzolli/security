@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+security:
+  jwt:
+    access-ttl-ms: ${JWT_EXPIRE_AT:900000}
+    refresh-ttl-ms: ${REFRESH_TOKEN_EXPIRE_AT:2592000000}
+    security-key: ${JWT_SECRET_KEY}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:5}
+      connection-timeout: ${DB_CONN_TIMEOUT:30000}
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+database:
+  POSTGRES:
+    host: ${DB_HOST}
+    port: ${DB_PORT}
+    db-name: ${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}

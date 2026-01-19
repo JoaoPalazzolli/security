@@ -1,0 +1,137 @@
+erDiagram
+    direction TB
+
+    CUSTOMER {
+        UUID id PK
+        string name
+        string cpf_cnpj UK
+        string phone UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    VEHICLE {
+        UUID id PK
+        UUID customer_id FK
+        string plate UK
+        string brand
+        string model
+        smallint year
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    ORDER {
+        UUID id PK
+        UUID vehicle_id FK
+        string details
+        string status
+        decimal total_value
+        string payment_status
+        datetime estimated_delivery_date
+        timestamp created_at
+        UUID created_by
+        timestamp updated_at
+        UUID last_modified_by
+    }
+
+    ORDER_SERVICE {
+        UUID order_id FK
+        UUID service_id FK
+        int quantity
+        decimal value
+    }
+
+    SERVICE {
+        UUID id PK
+        string name
+        decimal base_value
+    }
+
+    VEHICLE_PART {
+        UUID id PK
+        string name
+        int stock_quantity
+        decimal base_value
+    }
+
+   ORDER_VEHICLE_PART {
+        UUID order_id FK
+        UUID vehicle_part_id FK
+        int quantity
+        string value
+    }
+
+    ORDER_PAYMENT {
+        UUID id PK
+        UUID order_id FK
+        decimal value
+        timestamp payment_date
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USER {
+        UUID id PK
+        string name
+        string document_number UK
+        string password_hash
+        boolean active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROFILE {
+        UUID id PK
+        string name
+    }
+
+    ACCESS_PROFILE {
+        UUID profile_id PK, FK
+        boolean menu
+        boolean vehicle
+        boolean user
+        boolean vehicle_part
+        boolean order
+        boolean service_order
+        boolean customer
+    }
+
+    USER_PROFILE {
+        UUID user_id PK, FK
+        UUID profile_id PK, FK
+    }
+
+    REFRESH_TOKEN {
+        UUID id PK
+        UUID user_id FK
+        string token UK
+        timestamp expires_at
+        boolean revoked
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CUSTOMER ||--o{ VEHICLE : owns
+
+    VEHICLE ||--o{ ORDER : has
+
+    ORDER ||--o{ ORDER_SERVICE : contains
+    SERVICE ||--o{ ORDER_SERVICE : referenced
+
+    ORDER ||--o{ ORDER_VEHICLE_PART : uses
+    VEHICLE_PART ||--o{ ORDER_VEHICLE_PART : referenced
+
+    ORDER ||--o{ ORDER_PAYMENT : paid_with
+
+    USER ||--o{ ORDER : creates
+    USER ||--o{ ORDER : modifies
+
+    USER ||--o{ USER_PROFILE : has
+    PROFILE ||--o{ USER_PROFILE : includes
+
+    PROFILE ||--|| ACCESS_PROFILE : has
+
+    USER ||--o{ REFRESH_TOKEN : generates
+
+

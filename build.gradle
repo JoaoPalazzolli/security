@@ -1,0 +1,119 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.8'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'jacoco'
+}
+
+group = 'br.com.fiap.mechanicshop'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+
+    // Spring Core
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // 1. WEB & VALIDAÇÃO
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 2. PERSISTÊNCIA
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Flyway
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Swagger / OpenAPI
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6'
+
+    // Testes
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+    // Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+}
+
+tasks.named("bootJar") {
+    archiveFileName = "app.jar"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+jacoco {
+    toolVersion = '0.8.11'
+}
+
+jacocoTestReport {
+    dependsOn test
+
+    reports {
+        html.required = true
+        xml.required = true
+        csv.required = false
+    }
+
+    afterEvaluate {
+        classDirectories.setFrom(
+                files(classDirectories.files.collect {
+                    fileTree(dir: it, exclude: [
+                            // Main Spring Boot Class
+                            'com/fiap/mechanicshop/**/Application.class'
+                    ])
+                })
+        )
+    }
+}
+
+// Task to run the application locally with all required DB_* environment variables
+// This assumes the Spring Boot main class is br.com.fiap.mechanicshop.MechanicshopApplication
+// and that application-local.yml reads DB_HOST, DB_PORT, DB_NAME, DB_USER and DB_PASSWORD.
+tasks.register('runLocal', JavaExec) {
+    group = 'application'
+    description = 'Run the Spring Boot application with the local profile and preconfigured database environment variables.'
+
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.fiap.mechanicshop.MechanicshopApplication'
+
+    // Database connection environment variables for the local profile
+    environment 'DB_HOST', 'localhost'
+    environment 'DB_PORT', '5433'
+    environment 'DB_NAME', 'mechanicshop_local'
+    environment 'DB_USER', 'postgres'
+    environment 'DB_PASSWORD', 'postgres'
+
+    // Activate the local Spring profile
+    args '--spring.profiles.active=local'
+}

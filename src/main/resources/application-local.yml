@@ -1,0 +1,28 @@
+server:
+  port: 8080
+security:
+  jwt:
+    access-ttl-ms: 900000
+    refresh-ttl-ms: 2592000000
+    security-key: qO4glcVxGkY+UO7X4PJqh4f6k9McBWEjbMoQDEAcw4k=
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mechanicshop
+    driver-class-name: org.postgresql.Driver
+    username: admin
+    password: admin
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration

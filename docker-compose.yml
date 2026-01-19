@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: mechanicshop_postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mechanicshop-network
+
+  api:
+    depends_on:
+      postgres:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    image: project/mechanicshop:1.0.0
+    container_name: api-mechanicshop
+    environment:
+      SERVER_PORT: ${SERVER_PORT}
+      JWT_EXPIRE_AT: ${JWT_EXPIRE_AT}
+      REFRESH_TOKEN_EXPIRE_AT: ${REFRESH_TOKEN_EXPIRE_AT}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_POOL_SIZE: ${DB_POOL_SIZE}
+      DB_MIN_IDLE: ${DB_MIN_IDLE}
+      DB_CONN_TIMEOUT: ${DB_CONN_TIMEOUT}
+    profiles:
+      - prod
+    ports:
+      - ${SERVER_PORT}:${SERVER_PORT}
+    networks:
+      - mechanicshop-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: mechanicshop_pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    profiles:
+      - dev
+    ports:
+      - "80:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - mechanicshop-network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+
+networks:
+  mechanicshop-network:
+    driver: bridge
+
