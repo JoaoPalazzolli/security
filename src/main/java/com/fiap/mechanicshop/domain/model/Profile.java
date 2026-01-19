@@ -2,10 +2,7 @@ package com.fiap.mechanicshop.domain.model;
 
 import com.fiap.mechanicshop.domain.model.enums.UserRole;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -33,6 +30,8 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"accessProfile", "users"})
+@EqualsAndHashCode(exclude = {"accessProfile", "users"})
 public class Profile {
 
     /**

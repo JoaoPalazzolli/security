@@ -19,9 +19,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Authentication application service.
@@ -120,7 +118,7 @@ public class AuthService {
      */
     @Transactional
     public TokenResponseDTO signup(RegisterRequestDTO request) {
-        Set<Profile> profiles = new HashSet<>(profileRepository.findByNameIn(request.userRole()));
+        Set<Profile> profiles = profileRepository.findByNameIn(request.userRole());
 
         var user = User.builder()
                 .name(request.name())

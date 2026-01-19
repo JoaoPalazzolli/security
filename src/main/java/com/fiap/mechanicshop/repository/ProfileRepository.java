@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -30,7 +29,7 @@ public interface ProfileRepository extends JpaRepository<Profile, UUID> {
      * @param name the collection of profile role names to match
      * @return a {@link Set} containing all matching {@link Profile} entities
      */
-    List<Profile> findByNameIn(Collection<UserRole> name);
+    Set<Profile> findByNameIn(Collection<UserRole> name);
 
     /**
      * Updates the {@code name} of a profile identified by its id.

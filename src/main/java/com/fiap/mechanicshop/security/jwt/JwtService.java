@@ -118,8 +118,8 @@ public class JwtService {
      */
     public TokenResponseDTO createToken(Map<String, Object> extraClaims, User user) {
         OffsetDateTime issuedAt = OffsetDateTime.now();
-        OffsetDateTime accessTokenTime = issuedAt.plus(Duration.ofSeconds(tokenProperties.getAccessTtlMs()));
-        OffsetDateTime refreshTokenTime = issuedAt.plus(Duration.ofSeconds(tokenProperties.getRefreshTtlMs()));
+        OffsetDateTime accessTokenTime = issuedAt.plus(Duration.ofMillis(tokenProperties.getAccessTtlMs()));
+        OffsetDateTime refreshTokenTime = issuedAt.plus(Duration.ofMillis(tokenProperties.getRefreshTtlMs()));
 
         return new TokenResponseDTO(
                 generateToken(extraClaims, user, Date.from(accessTokenTime.toInstant())),

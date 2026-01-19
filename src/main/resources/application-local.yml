@@ -4,7 +4,7 @@ security:
   jwt:
     access-ttl-ms: 900000
     refresh-ttl-ms: 2592000000
-    security-key: qO4glcVxGkY+UO7X4PJqh4f6k9McBWEjbMoQDEAcw4k=
+    security-key: 633fc9b79665cd34c996dcf1437b10dde7b1cd723e6bdfce486bce2db3bb7f16
 
 spring:
   datasource:

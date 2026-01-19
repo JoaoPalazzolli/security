@@ -1,10 +1,7 @@
 package com.fiap.mechanicshop.domain.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -30,6 +27,8 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = "profile")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class AccessProfile {
 
     /**

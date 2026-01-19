@@ -126,7 +126,7 @@ public class User implements UserDetails {
         Set<GrantedAuthority> authorities = new HashSet<>();
 
         for (Profile p : this.profiles) {
-            authorities.add(new SimpleGrantedAuthority(p.getName().name()));
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + p.getName().name()));
 
             AccessProfile accessProfile = p.getAccessProfile();
 
